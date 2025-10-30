@@ -1,11 +1,9 @@
-# 📘 Navigation
 
-
-## Devices
-### Device Core And Systems
+# Devices
+## Device Core And Systems
 - [Device Core](Device-Core)
 - [Device Registry](Device-Registry)
 
 
 
-## Components
+# Components
