@@ -2,7 +2,7 @@
 
 `FTDIConnection` component gives user few usefull functions. These are listed below.
 
-* `bool fConnect()` function handles FTDI's open device and open MPSSE calls with chip type checks. This means FTDI chip will be checked automatically in the code. You dont need to specify your device's FTDI chip yourself. You need to call this in your device's `connect()` function for it to properly work. Order you call is your own choice. This function returns `true` if connection initalized successfuly and `false` if anything fails.
+* `bool fConnect()` function handles FTDI's open device and open MPSSE calls with chip type checks. This means FTDI chip will be checked automatically in the code. You dont need to specify your device's FTDI chip yourself. You need to call this in your device's `connect()` function for it to properly work. Order you call is your own choice. This function returns `true` if connection initalized successfuly and `false` if anything fails. Thus in your `connect()` function you can call it like: `if (!connection.fConnect()) return false;`
 
 * `bool fDisconnect()` function handles FTDI's close device and other closing stuff. This needs to be called inside your device's `disconnect()` function. **After this function call you wont be able to use any FTDI communication systems so be aware of that.** This function returns `true` if device disconnects successfuly and `false` if anything fails.
 
