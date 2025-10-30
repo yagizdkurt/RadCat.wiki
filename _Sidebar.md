@@ -3,6 +3,7 @@
 ## Device Core And Systems
 - [Device Core](Device-Core)
 - [Device Registry](Device-Registry)
+- [Base Device](Base-Device)
 
 
 
