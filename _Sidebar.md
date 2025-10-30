@@ -8,4 +8,5 @@
 
 
 # Components
+- [Component Core System](ComponentCore)
 - [FTDIConnection](FTDIConnection)
