@@ -9,13 +9,23 @@ It provides a component-based structure and integrates directly with the RadCat 
 Every device must inherit from the BaseDevice template and specify its components. Component creation and assignment are handled automatically by the RadCat system. Base Class inheritance can be done with:
 
 `Class YourDevice : public BaseDevice<Component1,Component2,...> {}`
-<br><br>
+
+🚧 Also you need to add base constructor into your own constructor with:
+
+`YourDevice() : BaseDevice() {  }`
+
+This will make sure that every component you used in your device will know which device is using them and thus will have access to some of its properties.
+
 🔧 Component Access
 ---
 Component access from a device is fairly easy with `getComponent` function. You can assign your component to a variable in your header to use it later on with:
 
 `componentType& VariableName = getComponent<ComponentType>()`
-<br><br>
+
+👍🏻 We recommend assigning components to variables if you will be using those components in your code.
+
+❗ **You should never fetch components inside update loops.**
+
 ⚙️ BaseDevice Properties
 ---
 
@@ -47,6 +57,30 @@ Thats where `setupTasks()` comes into the place. You can predefine tasks by over
     }
 
 and these functions will be called automaticly by the system when the time comes as long as the `tasksActive` bool in your device class is True. If you set it to false all automatic tasks will stop.
+
+📦 Simple Device Example
+---
+
+    Class BasicFTDI : public BaseDevice<FTDIConnection> {
+    
+    static inline const DeviceRegistry::RegistryEntry::DeviceInfo deviceInfo = {
+    "Basic Device", 
+    "1.0",
+    "Manufacturer",
+    "Description"
+    };
+    
+    BasicFTDI() : BaseDevice() {  }
+
+    virtual bool connect() override;
+    virtual bool disconnect() override;
+    virtual void update() override;
+    virtual void setupTasks() override;
+    virtual double readValue(const std::string& parameter) override;
+    virtual bool setValue(const std::string& parameter, double value) override;
+
+}
+
 
 
 Thats it for the Base Device. Happy device creation.
