@@ -46,17 +46,16 @@ You may not want other people to see / change variables you implement under the 
 
 `update()` function run once per CPU cycle to check anything you need. You want to check temperature every cycle? You can implement a function inside update() to do so. **But there is an important caveat here.** Doing heavy stuff inside `update()` every CPU cycle can slow down program alot. Thus we recommend implementing a time based system where it check the time passed every cycle and fires the check function when enough time passes.
 
-Thats where `setupTasks()` comes into the place. You can predefine tasks by overriding this function like
+Thats where `setupTasks()` and `addTask()` comes into the place. BaseDevice has a task system that you can use to make time-driven function calls. `addTask()` function takes two values, first a function and then a milisecond timer. You can use lambda functions inside `addTask()` to return the value of the function you call to a variable.
+
+You can predefine tasks by overriding setupTasks() as:
 
     void MiniXDevice::setupTasks() { 
-        tasks = {
-            {std::chrono::steady_clock::now(), 1000, [this]{ check1s(); }},
-            {std::chrono::steady_clock::now(), 2000, [this]{ check2s(); }},
-            // ...
-        };
+        addTask(function(), miliseconds);
+        addTask([]lambdaFunction{}, miliseconds);
     }
 
-and these functions will be called automaticly by the system when the time comes as long as the `tasksActive` bool in your device class is True. If you set it to false all automatic tasks will stop.
+and these functions will be called automaticly by the system when the time comes as long as the `tasksActive` bool in your device class is True. If you set it to false all automatic tasks will stop. If you want to controll spesific tasks you can set up a task bool.
 
 📦 Simple Device Example
 ---
