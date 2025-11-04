@@ -1,4 +1,4 @@
-# Requirements For Development
+# General
 - [Reqirements to Develop](Reqs)
 # Devices
 ## Device Core And Systems
