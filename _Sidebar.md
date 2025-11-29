@@ -1,5 +1,5 @@
 # General
-- [Reqirements to Develop](Reqs)
+- [Reqirements to Develop](Requirements)
 
 # Devices
 
