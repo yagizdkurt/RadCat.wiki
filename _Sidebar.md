@@ -7,7 +7,7 @@
 - [Base Device](Base-Device)
 
 # Active Devices
-- [AMPTEK Mini-X](AMPTEK Mini-X)
+- [AMPTEK Mini-X](AMPTEK-Mini-X)
 
 # Components
 - [Component Core System](ComponentCore)
